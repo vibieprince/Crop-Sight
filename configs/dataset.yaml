@@ -1,0 +1,37 @@
+# AgriTrust-AI: Dataset Audit & Preparation Configuration
+# Phase 1: Automated Dataset Auditing, Cross-Dataset Label Harmonization, Data Integrity Validation
+
+datasets:
+  plantvillage:
+    source_dir: "data/PlantVillage/raw/color"
+    total_expected_classes: 38
+    total_expected_crops: 14
+    supported_extensions:
+      - ".jpg"
+      - ".jpeg"
+      - ".png"
+  plantdoc:
+    dataset_dir: "data/PlantDoc"
+    splits:
+      - "train"
+      - "test"
+    expected_categories: 29
+
+output:
+  processed_dir: "data/processed"
+  manifests_dir: "data/processed/manifests"
+  mappings_dir: "data/processed/mappings"
+  metadata_dir: "data/processed/metadata"
+  reports_dir: "reports/data_audit"
+  figures_dir: "reports/data_audit/figures"
+
+duplicate_detection:
+  hash_algorithm: "sha256"
+  phash_hash_size: 8
+  phash_hamming_threshold: 4
+  max_workers: 8
+  quick_mode: true
+
+reporting:
+  generate_figures: true
+  figure_dpi: 300

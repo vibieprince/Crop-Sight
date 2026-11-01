@@ -1,0 +1,69 @@
+# AgriTrust-AI: Git Ignore Configuration
+
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary & Log Artifacts
+*.log
+
+# Large Datasets (Uncomment when initializing remote Git repositories to prevent pushing gigabytes of raw imagery)
+data/PlantVillage/raw/
+data/PlantDoc/train/
+data/PlantDoc/test/
+plantvillage_class_distribution.csv
+plantvillage_plantdoc_mapping.csv
+
+# Ignore everything inside data_audit except figures and Markdown reports
+reports/data_audit/*
+
+# Keep the figures directory and its contents
+!reports/data_audit/figures/
+!reports/data_audit/figures/**
+
+# Keep Markdown files
+!reports/data_audit/*.md
