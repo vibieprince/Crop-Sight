@@ -51,12 +51,27 @@ $RECYCLE.BIN/
 # Temporary & Log Artifacts
 *.log
 
-# Large Datasets (Uncomment when initializing remote Git repositories to prevent pushing gigabytes of raw imagery)
+# Large Datasets
 data/PlantVillage/raw/
 data/PlantDoc/train/
 data/PlantDoc/test/
 plantvillage_class_distribution.csv
 plantvillage_plantdoc_mapping.csv
+
+# Experiments, Model Checkpoints & Weights
+experiments/
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# Generated Image Processing & Crop Directories
+data/processed/plantdoc_crops/
+data/processed/context_crops/
+data/processed/background_interventions/
+data/processed/scale_matched/
+data/processed/benchmarks/
+data/processed/manifests/plantvillage_5fold_manifest.csv
 
 # Ignore everything inside data_audit except figures and Markdown reports
 reports/data_audit/*
