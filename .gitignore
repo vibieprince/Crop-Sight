@@ -82,3 +82,5 @@ reports/data_audit/*
 
 # Keep Markdown files
 !reports/data_audit/*.md
+
+final_project_report

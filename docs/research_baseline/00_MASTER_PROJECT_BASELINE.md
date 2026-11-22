@@ -108,13 +108,14 @@ Synthesizing the experimental branches yields the following mathematical decompo
 | **Phase 2** | Nov 2026 | Source Baseline Modeling (EfficientNet/ResNet), Empirical Domain Gap Quantification | **Completed (Audited)** | Fold 0 Baseline ($F_1=0.9204 \to 0.2018$) |
 | **Validity Audit** | Nov 2026 | Forensic audit of Phase 2 methodology, support counts, and cluster resampling | **Completed** | `PHASE2_SCIENTIFIC_VALIDITY_AUDIT.md` |
 | **Research Pivot** | Nov 2026 | Factorial Context, Scale, Background & AdaBN Attribution Study | **Completed** | 10 Diagnostic Figures, Master Metrics |
-| **Cleanup & Baseline** | Nov 2026 | Decommissioning obsolete artifacts, consolidating permanent research knowledge base | **Current Phase** | `docs/research_baseline/`, Lean Repo |
+| **Cleanup & Baseline** | Nov 2026 | Decommissioning obsolete artifacts, consolidating permanent research knowledge base | **Completed** | `docs/research_baseline/`, Lean Repo |
+| **Phase A** | Nov 2026 | Foundation Pretrained Representations (DINOv2 vs ConvNeXt Linear-Probe Benchmark) | **Completed (Validated)** | DINOv2 F1: **0.4099** vs ConvNeXt: **0.2341** ($p < 0.0001$) |
 
 ---
 
 ## 7. Research Knowledge Base Navigation Index
 
-The complete intellectual and empirical record of AgriTrust-AI is structured across 11 companion documents:
+The complete intellectual and empirical record of AgriTrust-AI is structured across 12 companion documents:
 
 - **[`01_PROBLEM_STATEMENT_AND_OBJECTIVES.md`](01_PROBLEM_STATEMENT_AND_OBJECTIVES.md):** Formal problem definition, research questions, and scope evolution.
 - **[`02_DATASETS_AND_PHASE1_AUDIT.md`](02_DATASETS_AND_PHASE1_AUDIT.md):** Provenance, statistics, dimensions, and audit findings for PlantVillage and PlantDoc.
@@ -127,3 +128,4 @@ The complete intellectual and empirical record of AgriTrust-AI is structured acr
 - **[`09_LIMITATIONS_RISKS_AND_OPEN_QUESTIONS.md`](09_LIMITATIONS_RISKS_AND_OPEN_QUESTIONS.md):** Methodological limitations, target sample size constraints, and open scientific questions.
 - **[`10_RESEARCH_DECISIONS_AND_NEXT_ROADMAP.md`](10_RESEARCH_DECISIONS_AND_NEXT_ROADMAP.md):** Strategic research decisions, prioritized roadmap, and transition criteria.
 - **[`11_REPRODUCIBILITY_AND_PROVENANCE.md`](11_REPRODUCIBILITY_AND_PROVENANCE.md):** Exact reproduction instructions, environment specifications, random seeds, and artifact inventory.
+- **[`12_PHASE_A_FOUNDATION_REPRESENTATIONS.md`](12_PHASE_A_FOUNDATION_REPRESENTATIONS.md):** Frozen linear-probe benchmark comparing DINOv2 vs ConvNeXt on the clean target benchmark.

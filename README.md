@@ -28,8 +28,12 @@ All empirical findings, methodological audits, literature reviews, and experimen
 | **[09 — Limitations, Risks & Open Questions](docs/research_baseline/09_LIMITATIONS_RISKS_AND_OPEN_QUESTIONS.md)** | Inherent dataset limitations, agricultural deployment safety risks, open questions. |
 | **[10 — Research Decisions & Next Roadmap](docs/research_baseline/10_RESEARCH_DECISIONS_AND_NEXT_ROADMAP.md)** | Formal research gating rules and 3-phased roadmap (DINOv2, Test-Time Adaptation, Uncertainty). |
 | **[11 — Reproducibility & Provenance](docs/research_baseline/11_REPRODUCIBILITY_AND_PROVENANCE.md)** | Environment specs, Git provenance (`114dfc3`), and step-by-step verification commands. |
+| **[12 — Phase A: Foundation Representations](docs/research_baseline/12_PHASE_A_FOUNDATION_REPRESENTATIONS.md)** | Frozen linear-probe benchmark comparing DINOv2 vs ConvNeXt on the clean target benchmark. |
 
-For a complete breakdown of post-Phase-1 repository cleanup, consult the **[Repository Cleanup Manifest](reports/repository_cleanup/CLEANUP_MANIFEST.md)**.
+For detailed experimental protocol and raw metric reports, consult:
+- **[Phase A Protocol](reports/phase_a/PHASE_A_PROTOCOL.md)**
+- **[Phase A Results Report](reports/phase_a/PHASE_A_RESULTS.md)**
+- **[Repository Cleanup Manifest](reports/repository_cleanup/CLEANUP_MANIFEST.md)**
 
 ---
 
@@ -42,6 +46,7 @@ For a complete breakdown of post-Phase-1 repository cleanup, consult the **[Repo
   - **$19.8\%$:** Scale downsampling and resolution disparity.
   - **$0.0\%$:** Background clutter alone (removing context actually reduces performance).
 - **AdaBN Superiority:** Re-estimating batch normalization statistics on target data without changing weights achieves **$26.40\%$** Macro-F1 ($+30.8\%$ relative gain), outperforming unguided unsupervised domain adaptation.
+- **Phase A Foundation Representation Advantage:** Frozen self-supervised **DINOv2** achieves **$40.99\%$** target Macro-F1 (95% CI: `[0.3197, 0.4696]`), statistically outperforming modern supervised **ConvNeXt** (**$23.41\%$**, $\Delta = +0.1761$, $p < 0.0001$) and recovering over $67\%$ of the gap to the supervised target ceiling with zero target-domain training.
 
 ---
 

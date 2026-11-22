@@ -1,0 +1,90 @@
+# AgriTrust-AI: Phase A Configuration
+# Benchmark: Foundation Pretrained Visual Representations (DINOv2 vs ConvNeXt)
+
+experiment:
+  name: "phase_a_foundation_representations"
+  version: "1.0.0"
+  description: "Frozen linear-probe benchmark comparing DINOv2-small vs ConvNeXt-Tiny under laboratory-to-field domain shift."
+  random_seeds: [42, 1337, 2026]
+  primary_seed: 42
+
+environment:
+  device: "cpu"
+  torch_num_threads: 4
+  offline_mode: true
+
+data:
+  manifest_path: "data/processed/manifests/shared_classes.json"
+  plantvillage_dir: "data/PlantVillage/raw/color"
+  plantdoc_dir: "data/PlantDoc"
+  near_duplicates_path: "reports/data_audit/near_duplicates.csv"
+  
+  # Source split configuration
+  source:
+    n_splits: 5
+    primary_fold: 0
+    group_by: "specimen_tag"
+    shuffle: true
+    max_samples_per_class: 250
+  
+  # Target benchmark isolation
+  target:
+    quarantine_leakage: true
+    min_box_dim: 16
+    expected_clean_crops: 166
+    expected_clean_parents: 89
+
+models:
+  dinov2:
+    model_family: "vision_transformer"
+    model_id: "facebook/dinov2-small"
+    pretrained_source: "huggingface"
+    embedding_dim: 384
+    input_size: 224
+    batch_size: 32
+    cache_path: "experiments/phase_a/dinov2_embeddings.pt"
+  
+  convnext:
+    model_family: "convolutional"
+    model_id: "torchvision.models.convnext_tiny"
+    weights: "ConvNeXt_Tiny_Weights.DEFAULT"
+    pretrained_source: "torchvision"
+    embedding_dim: 768
+    input_size: 224
+    batch_size: 32
+    cache_path: "experiments/phase_a/convnext_embeddings.pt"
+
+linear_probe:
+  architecture: "linear"
+  normalize_embeddings: true
+  solver: "lbfgs"
+  l2_reg_grid: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+  selected_l2_reg: 1.0
+  max_iter: 500
+  class_weight: "balanced"
+
+evaluation:
+  metrics:
+    - "macro_f1"
+    - "balanced_accuracy"
+    - "top1_accuracy"
+    - "per_class_precision"
+    - "per_class_recall"
+    - "per_class_f1"
+    - "brier_score"
+    - "negative_log_likelihood"
+    - "expected_calibration_error"
+    - "aurc"
+  
+  reliability:
+    ece_bins: 10
+    bootstrap_iterations: 1000
+    confidence_level: 0.95
+    cluster_group: "image_id"
+
+reporting:
+  protocol_path: "reports/phase_a/PHASE_A_PROTOCOL.md"
+  results_path: "reports/phase_a/PHASE_A_RESULTS.md"
+  metrics_dir: "reports/phase_a/metrics"
+  figures_dir: "reports/phase_a/figures"
+  doc_path: "docs/research_baseline/12_PHASE_A_FOUNDATION_REPRESENTATIONS.md"
